@@ -216,8 +216,6 @@ func _process(d: float) -> void:
 		return
 	player.ui_lock = hud.dialog_open() or pause_menu.is_open()
 	var pr := "" if player.ui_lock else player.prompt()
-	if touch and pr != "":
-		pr = pr.replace("[E]", "USE ·").replace("[Space]", "HOLD BREATH")
 	hud.set_prompt(pr)
 	if touch:
 		touch.visible = not (pause_menu.is_open() or hud.dialog_open() or finished)

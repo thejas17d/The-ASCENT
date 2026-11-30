@@ -192,7 +192,7 @@ func _ui() -> void:
 	_caption.add_theme_constant_override("shadow_offset_x", 3); _caption.add_theme_constant_override("shadow_offset_y", 3)
 	_caption.modulate.a = 0.0
 	layer.add_child(_caption)
-	var hint := Label.new(); hint.text = "any key to skip"
+	var hint := Label.new(); hint.text = "tap to skip" if GameState.touch_active() else "any key to skip"
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	hint.offset_left = -220; hint.offset_top = -44; hint.offset_right = -24; hint.offset_bottom = -16
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

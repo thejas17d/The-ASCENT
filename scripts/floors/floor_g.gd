@@ -30,7 +30,8 @@ func _ready() -> void:
 	begin_floor()
 	if GameState.solved_floor(0):
 		_open_everything()
-	hud.message("Move: WASD · Look: mouse · Interact: E · Torch: F · Pause: Esc", 9)
+	hud.message("Move: left thumb · Look: drag on the right · USE to interact · TORCH for light · II to pause" if GameState.touch_active()
+		else "Move: WASD · Look: mouse · Interact: E · Torch: F · Pause: Esc", 9)
 
 func _build() -> void:
 	var c := Vector3(0, 0, 0)

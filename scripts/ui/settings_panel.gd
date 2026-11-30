@@ -38,7 +38,7 @@ func _ready() -> void:
 	_check(box, "Reduced flashing", "reduced_flashing")
 
 	_section(box, "Controls")
-	_slider(box, "Mouse sensitivity", "sensitivity", 0.3, 2.5)
+	_slider(box, "Look sensitivity (mouse)", "sensitivity", 0.3, 2.5)
 
 	_section(box, "Mobile")
 	var t := OptionButton.new()

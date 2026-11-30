@@ -78,6 +78,9 @@ func _ready() -> void:
 	if Fonts.typewriter():
 		_panel_text.add_theme_font_override("font", Fonts.typewriter())
 	_panel.add_child(_panel_text); _panel.visible = false
+	_panel.gui_input.connect(func(e):     # phones: tap the page to put it down
+		if GameState.touch_active() and (e is InputEventScreenTouch or e is InputEventMouseButton) and e.pressed:
+			hide_panel(); _panel.accept_event())
 	add_child(_panel)
 	# floor title card (centre) and the torch battery gauge (bottom left)
 	_card = VBoxContainer.new()
@@ -155,8 +158,25 @@ func _process(d: float) -> void:
 	post.set_shader_parameter("tear", clamp(_tear_t, 0.0, 1.0) if flashing_ok else 0.0)
 	post.set_shader_parameter("grain", 0.045 * float(GameState.settings.get("grain", 1.0)))
 
+## Keyboard hints -> on-screen button names when touch controls are active.
+const TOUCH_TEXT := [
+	["Hold [Space] to hold your breath", "Hold the BREATH button to hold your breath"],
+	["hold [Space] hold breath", "hold BREATH"],
+	["[E] close", "tap USE or the page to close"], ["[E] continue", "tap USE or the page to continue"],
+	["[Tab] close", "tap BAG to close"], ["Esc pause", "II pause"], ["Tab inventory", "BAG inventory"],
+	["Press [F]", "Tap TORCH"], ["[V] to play", "Tap VOICE to play"],
+	["[E] ", "USE · "], ["[E]", "(USE)"], ["[Space]", "BREATH"], ["[F]", "TORCH"], ["[Q]", "PHONE"],
+	["[R]", "BATT"], ["[C]", "CHALK"], ["[G]", "DIYA"], ["[V]", "VOICE"], ["[Ctrl]", "CROUCH"], ["[Tab]", "BAG"],
+]
+static func controls_text(t: String) -> String:
+	if not GameState.touch_active():
+		return t
+	for r in TOUCH_TEXT:
+		t = t.replace(r[0], r[1])
+	return t
+
 func message(t: String, secs := 4.0) -> void:
-	_msg.text = t; _msg_t = secs
+	_msg.text = controls_text(t); _msg_t = secs
 
 ## Cinematic floor title: "FLOOR 3" over "RECORDS & ARCHIVE", fades in and out.
 func title_card(big: String, small: String, note := "") -> void:
@@ -204,7 +224,7 @@ func _draw_gauge() -> void:
 	_gauge.draw_string(f, Vector2(52, 18), "%d%%" % int(round(b * 100.0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, col)
 
 func set_prompt(t: String) -> void:
-	_prompt.text = t
+	_prompt.text = controls_text(t)
 
 func set_dread(v: float) -> void:
 	var n: float = clamp(v / 100.0, 0.0, 1.0)
@@ -229,7 +249,7 @@ func set_hiding(on: bool) -> void:
 	_slats.visible = on
 
 func show_panel(t: String) -> void:
-	_panel_text.text = t; _panel.visible = true
+	_panel_text.text = controls_text(t); _panel.visible = true
 	if _card_tw and _card_tw.is_valid():
 		_card_tw.kill()
 	_card.modulate.a = 0.0      # a document always reads clean

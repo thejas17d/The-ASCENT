@@ -62,6 +62,7 @@ func _layout() -> void:
 	_button("diya", "diya", "DIYA", Vector2(s.x - 70, s.y - 440), 40)
 	_button("voice", "voice", "VOICE", Vector2(s.x - 190, s.y - 470), 40)
 	_button("reload", "reload", "BATT", Vector2(s.x - 70, s.y - 560), 40)
+	_button("chalk", "chalk", "CHALK", Vector2(s.x - 300, s.y - 400), 40)
 	_button("bag", "inventory", "BAG", Vector2(80, 80), 44)
 	_button("pause", "pause", "II", Vector2(s.x - 70, 70), 40)
 	buttons["crouch"].pressed.connect(_toggle_crouch)

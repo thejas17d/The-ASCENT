@@ -129,6 +129,49 @@ func _initialize() -> void:
 	H.pulse("x", 10)
 	check(H.history[-1][0] == "fall", "vibration can be turned off")
 	gs.settings.haptics = true
+	# every game action has a button; buttons are on screen and don't overlap
+	for a in ["interact", "flashlight", "breath", "phone", "diya", "voice", "reload", "inventory", "pause", "chalk"]:
+		var found := false
+		for b in t.buttons.values():
+			if b.action == a: found = true
+		check(found, "touch button exists for '%s'" % a)
+	var scr: Vector2 = t._screen()
+	var ids: Array = t.buttons.keys()
+	var clash := []
+	for i in ids.size():
+		var bi = t.buttons[ids[i]]; var ri: float = bi.get_meta("radius"); var ci: Vector2 = bi.position + Vector2(ri, ri)
+		check(ci.x - ri >= 0 and ci.y - ri >= 0 and ci.x + ri <= scr.x and ci.y + ri <= scr.y, "button %s fits the screen" % ids[i])
+		for j in range(i + 1, ids.size()):
+			var bj = t.buttons[ids[j]]; var rj: float = bj.get_meta("radius")
+			if ci.distance_to(bj.position + Vector2(rj, rj)) < ri + rj:
+				clash.append("%s/%s" % [ids[i], ids[j]])
+	check(clash.is_empty(), "touch buttons don't overlap %s" % str(clash))
+	# no keyboard hints leak onto a phone: sweep every string in the game's scripts
+	var Hud = load("res://scripts/ui/hud.gd")
+	var key_re := RegEx.create_from_string("\\[(E|F|Q|R|C|G|V|Tab|Space|Ctrl)\\]|\\bEsc\\b|Tab inventory|\\bWASD\\b|any key")
+	var str_re := RegEx.create_from_string("\"((?:[^\"\\\\]|\\\\.)*)\"")
+	var leaks := []
+	for dir in ["res://scripts/floors", "res://scripts/world", "res://scripts/player", "res://scripts/ui"]:
+		for fn in DirAccess.get_files_at(dir):
+			if not fn.ends_with(".gd") or fn == "archive_test.gd" or fn == "hud.gd":
+				continue
+			for line in FileAccess.get_file_as_string(dir + "/" + fn).split("
+"):
+				var ln := line.strip_edges()
+				if "touch_active()" in line or ln.begins_with("#") or ln.begins_with("else \""):
+					continue    # already has its own phone wording
+				for m in str_re.search_all(line):
+					var txt: String = m.get_string(1)
+					if key_re.search(txt) and key_re.search(Hud.controls_text(txt)):
+						leaks.append("%s: %s" % [fn, txt.left(50)])
+	check(leaks.is_empty(), "no PC key hints reach the phone %s" % str(leaks))
+	f.hud.show_panel("NOTE
+
+[E] close")
+	check("[E]" not in f.hud._panel_text.text, "paper pages name the USE button")
+	var tap := InputEventMouseButton.new(); tap.button_index = MOUSE_BUTTON_LEFT; tap.pressed = true
+	f.hud._panel.gui_input.emit(tap)
+	check(not f.hud.panel_open(), "tapping a page puts it down")
 	f.queue_free(); await wait(0.2)
 	# textures
 	var Mat = load("res://scripts/systems/mat_lib.gd")
@@ -145,7 +188,7 @@ func _initialize() -> void:
 	await process_frame
 	var labels := []
 	_collect_labels(sp, labels)
-	check(labels.has("Touch controls") and labels.has("Gyroscope look") and labels.has("Vibration"), "settings have a Mobile section")
+	check(labels.has("Look sensitivity (mouse)") and labels.has("Touch controls") and labels.has("Gyroscope look") and labels.has("Vibration"), "settings have a Mobile section")
 	sp.queue_free()
 	for a in ["move_left", "move_right", "move_forward", "move_back", "run", "crouch"]:
 		Input.action_release(a)
