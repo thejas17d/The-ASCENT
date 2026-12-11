@@ -1,0 +1,496 @@
+=====================================================================
+  THE ASCENT  -  COMPLETE WALKTHROUGH  (full spoilers, detailed)
+  Game version 0.11.0
+=====================================================================
+
+This guide tells you exactly what to do on every floor, what kills you,
+and how to avoid it. All numbers (timers, speeds, distances) are taken
+straight from the game's code, so they are exact.
+
+Directions: when a floor starts you are always facing FORWARD (north).
+"Left", "right", "far end" in this guide mean as seen from where you
+start.
+
+
+---------------------------------------------------------------------
+ PART 1 - WHY YOU KEEP LOSING (read this first)
+---------------------------------------------------------------------
+
+1. DREAD IS YOUR HEALTH.
+   The screen getting darker, red edges and a heartbeat = dread rising.
+   At 100 dread you have a "BREAKDOWN": on Floors G-4 you fall one
+   floor down, on Floors 5-8 you die.
+
+   How dread moves (per second):
+     - torch OFF / standing in darkness ........ +1.2 every second
+     - torch ON ................................ -0.4 every second
+     - hiding (locker / under desk) ............ -1.0 every second
+     - standing in the glow of a DIYA .......... -5.0 every second  <-- !!
+   Scary events add a lump: wrong answer on Floor 2 = +22,
+   knocking +6, the 25th chair +8, the shadow turning on you +15.
+
+   => KEEP YOUR TORCH ON (F) all the time.
+   => When the screen goes red, STOP, press G to place a diya, and stand
+      next to it for 10-15 seconds. It drains dread very fast.
+   => You start with 2 diyas and find more lying around. Use them.
+
+2. THE TORCH BATTERY.
+   One battery lasts about 2 minutes 20 seconds (0.7% per second).
+   The battery gauge is at the bottom-left. When it gets low the torch
+   flickers. Press R to put in a spare battery. Pick up every battery
+   you see (they glow slightly).
+
+3. TURN DOWN THE DIFFICULTY IF YOU NEED TO.
+   Esc -> Settings -> "Scare intensity". At 0.5 every dread increase is
+   HALVED. This is the single biggest help if you keep breaking down.
+
+4. CHECKPOINTS.
+   Floors G-4: a mistake only drops you ONE floor; the floor you already
+   solved stays open (its exit is unlocked), so you can walk straight
+   back up.
+   Floors 5-8: death restarts the floor from its last checkpoint
+   (each fuse on Floor 5, the tank top on Floor 8).
+
+5. HIDING AND HOLDING YOUR BREATH.
+   In a locker or under a desk, hold SPACE to hold your breath. Your
+   breath lasts only about 4.5 SECONDS. If it runs out you GASP (loud)
+   and get found. So: only hold your breath when the monster is right
+   next to your hiding place, and let go before the bar empties.
+
+6. YOUR SPEEDS:  walk 2.6 m/s, run 5.2 m/s, crouch 1.4 m/s.
+   The Supervisor (the tall dark worker) chases at 4.4 m/s.
+   => When it chases you, you MUST RUN (Shift). Walking = caught.
+
+CONTROLS (PC):  WASD move - Mouse look - Shift run - Ctrl crouch
+  E interact - F torch on/off - R new battery - G place diya
+  C chalk mark - Q phone camera - Space hold breath (when hiding)
+  Tab inventory - Esc pause
+PHONE: left side of screen = move joystick (push to edge = run),
+  right side = look, buttons on the right for everything else.
+
+
+---------------------------------------------------------------------
+ FLOOR G - RECEPTION   (tutorial, nothing can kill you)
+---------------------------------------------------------------------
+
+Layout: reception COUNTER ahead-left, security BOOTH ahead-right (a small
+room with a glass window), green STAIRS door on the far wall, LIFT on
+the right wall.
+
+STEP 1. Walk to the reception counter. Look at the open book on it
+        (Visitor register) and press E. Close the page (E).
+        -> "BZZT - the security booth door unlocks".
+STEP 2. Go into the booth (door on its left side, facing the lobby).
+        On the booth's back-right wall there is a small metal box:
+        the KEY CABINET. Press E, type  3 3 3  (the wall clock is
+        stopped at 3:33). You get the stair key.
+STEP 3. Walk to the green STAIRS door on the far wall, press E.
+
+DO NOT: press "Call the lift" (it sends you back to the entrance and
+        changes the floor).
+OPTIONAL: the ringing phone on the counter gives a hint but costs dread.
+
+Stairwell (between every floor): walk up the steps to the door at the
+top, press E. Nothing can hurt you in the stairwell.
+
+
+---------------------------------------------------------------------
+ FLOOR 1 - THE OFFICE
+---------------------------------------------------------------------
+
+Goal: six desks have a personal item on them. Put each item into the
+right worker's LOCKER. When all six are back, the stairs unlock.
+
+Layout: you start in a small TILED entrance area (remember it!).
+Ahead is the office: 12 desks in rows, LOCKERS along the LEFT wall
+(each has a name on it), the stairs door at the BACK-RIGHT corner.
+
+STEP 1. Walk to each desk and pick up the item on it (E).
+        The six items and where they go:
+
+        ITEM                              LOCKER (left wall)
+        steel tiffin box ................ RAMESH PATIL
+        spectacles case ................. SURESH YADAV
+        folded prayer cap ............... ABDUL KARIM
+        cassette of Konkani songs ....... JOSEPH D'SOUZA
+        photograph of a little girl ..... MAHADEV GAIKWAD
+        red union badge ................. BABU RAO
+
+        (The photo has no name on it. In the game you find the name by
+        holding Q (phone camera) and looking at the wall above the desk
+        where the photo was - "MAHADEV" appears. Now you know.)
+
+STEP 2. Go to the locker with the matching name, press E. The item goes
+        in and you get that worker's ID CARD. KEEP ALL SIX ID CARDS -
+        you need them on Floor 7 for the good ending.
+STEP 3. When all six are returned, go to the stairs (back-right).
+
+!!! THE 25th CHAIR - this is how most people lose Floor 1 !!!
+   Some time after you return the first item, you will hear a chair
+   SCRAPE across the floor, and EVERY COMPUTER SCREEN shows "25".
+   A 25th chair has appeared. The rule: "if there are 25, leave."
+   -> You have 40 SECONDS: walk back to the small TILED ENTRANCE AREA
+      where you started (step onto the tiles). The chair disappears.
+      Then go back in and continue.
+   -> If you stay in the office for 40 seconds, you fall to Floor G.
+   It can happen up to 2 times per visit. Each time: back to the tiles.
+
+
+---------------------------------------------------------------------
+ FLOOR 2 - THE CORRIDOR   (the hardest floor for most players)
+---------------------------------------------------------------------
+
+Goal: judge the corridor correctly 8 TIMES IN A ROW. Then Room 213
+appears and is the way out.
+
+HOW IT WORKS
+  You start in a small LOBBY. Ahead is a long corridor of doors.
+  Every time you go through it, it is either NORMAL or has ONE thing
+  different (an "anomaly"). You must decide:
+
+   - If ANYTHING is different -> TURN BACK: walk at least 8-10 metres
+     into the corridor (past the first two or three doors - otherwise
+     it doesn't count), then walk all the way back into the LOBBY.
+   - If NOTHING is different -> KEEP WALKING all the way to the far end
+     of the corridor (about 45 m).
+
+  Either way you are sent back to the lobby for the next pass.
+  A correct answer adds a chalk mark (tally) on the wall.
+  A WRONG answer: tally goes back to 0 AND +22 DREAD.
+  => 4-5 wrong answers in a row = breakdown = you fall to Floor 1.
+     THIS IS THE USUAL REASON PEOPLE LOSE HERE. After a wrong answer,
+     place a diya in the lobby (G) and stand in it until the screen is
+     clear again before the next pass.
+
+THE FIRST PASS IS ALWAYS NORMAL. Use it to LEARN the corridor: walk
+slowly, look at both walls, the ceiling and the floor. Remember:
+  - the paintings and their colours
+  - the door numbers (201, 202, 203 ... no 213)
+  - the ceiling lights (all white, none missing)
+  - the vase on the small table, the fire extinguisher
+  - the chair (it stands against the wall)
+  - nobody at the far end
+About half of all passes have an anomaly.
+
+THE 12 POSSIBLE ANOMALIES (only one at a time):
+   1. a painting has changed colour
+   2. a door number is wrong (e.g. 205 shows 502 or 255)
+   3. a ceiling light is missing
+   4. a ceiling light burns RED
+   5. the chair is in the MIDDLE of the corridor, facing you
+   6. a telephone is sitting on the floor
+   7. a door is slightly open
+   8. the vase is gone
+   9. the fire extinguisher is gone
+  10. someone is standing at the far end (it turns to watch you)
+  11. the ceiling sags low in the middle
+  12. dark handprints on the wall
+  ("What vanishes was never there": a figure that disappears within a
+   second is a fake - that alone is NOT an anomaly.)
+
+KNOCKING (the other way to lose here):
+  Sometimes a door ahead starts knocking.
+   - NEVER press E on a knocking door ("don't knock back").
+   - DON'T RUN while it is knocking (you get about 1 second to stop
+     running after it starts). Walk normally until it stops.
+  Breaking either rule drops you to Floor 1.
+
+AFTER 8 CORRECT IN A ROW: a red "213" door is OPEN on the LEFT side of
+the corridor. Walk into it -> stairwell. (The rule board says "Room 213
+does not exist" - that rule is a lie.)
+
+Tips: never run in this corridor at all. Keep the torch on. Pickups
+(batteries, diyas, chalk) only ever appear in the lobby, never in the
+corridor - so a battery in the corridor is not a thing to worry about.
+
+
+---------------------------------------------------------------------
+ FLOOR 3 - RECORDS & ARCHIVE
+---------------------------------------------------------------------
+
+Goal: collect 6 TORN PAGES, then the stairs (far end) open.
+
+Two things are counting down at the same time:
+
+ A) THE POWER (shown at the bottom: "Power xx%")
+    Drains 1% per second. Three FUSE BOXES restore it:
+      - one on the LEFT wall, a little before the middle of the room
+      - one on the RIGHT wall, a little past the middle
+      - one on the FAR (back) wall, left side
+    Each use gives +45% power, then that box needs 15 seconds to cool
+    down (its little green light comes back on when it is ready).
+    => Every time power is under ~50%, use the nearest fuse box.
+    If power reaches 0% -> BLACKOUT (see C).
+
+ B) THE READER
+    Something stands at the END OF AN AISLE (where the shelf rows meet
+    the side walls), reading the report. While nobody watches it, it
+    reads. If it finishes, you fall to Floor 2.
+    It needs about 140 seconds of NOT being watched in total - and its
+    progress NEVER goes back down. You will hear pages turning faster
+    and the messages "faster now" and "near the last page".
+    => Whenever you hear whispering, look down the aisle ends. When you
+       SEE it, look STRAIGHT AT IT (it must be in the middle of your
+       screen). It vanishes and reappears somewhere else after a few
+       seconds. Then keep collecting pages quickly.
+    => Don't waste time: total speed matters on this floor.
+
+ C) BLACKOUT
+    The lights die and it comes HUNTING you.
+    BEST FIX: run to a fuse box whose green light is on and use it -
+    the power comes back and the hunt ENDS IMMEDIATELY.
+    If it is between you and the fuse boxes: hide in a locker (side
+    walls) or under a desk (back of the room), and hold Space ONLY when
+    it is right next to your hiding spot.
+    Being caught -> fall to Floor 2.
+
+THE 6 PAGES (loose sheets of paper; walk up to them and press E):
+  - LEFT shelves, near the start ........ BOTTOM shelf
+  - LEFT shelves, middle of the room .... low shelf
+  - RIGHT shelves, near the start ....... middle shelf
+  - RIGHT shelves, further in ........... middle shelf
+  - LEFT shelves, near the back ......... HIGH shelf (look up)
+  - the DESKS along the back wall ....... on a desk top
+Then: STAIRS door in the middle of the FAR wall.
+
+
+---------------------------------------------------------------------
+ FLOOR 4 - THE RESIDENCE (Arjun's family flat)
+---------------------------------------------------------------------
+
+Goal: open Papa's STUDY, read his letter, then SIT DOWN FOR DINNER.
+
+Layout: you start in the HALL (the front door is right behind you).
+  Straight ahead through a doorway = the KITCHEN. From the kitchen, a
+  doorway on the LEFT leads to the DINING ROOM (table + chairs). The
+  STUDY door is on the dining room's BACK wall, in its right corner.
+  The living room (sofa, TV) is on your left from the hall.
+
+FASTEST ROUTE (you only need 4 actions):
+ 1. Hall -> straight into the kitchen -> left into the dining room ->
+    the study door (back wall, right corner). WATCH FOR MOTHER: she
+    walks exactly this way (kitchen <-> table). Wait until she has
+    passed the doorway and go behind her.
+    Press E on the study door and type   1 4 0 6
+    (Arjun's birthday, 14 June).
+    (The rule board says "Do not open Papa's study" - that rule is a
+    LIE. You must open it.)
+ 2. Inside, the letter is on the desk. Pick it up (E), read it, then
+    choose:  "Keep the letter."   <- needed for the good ending.
+    (Burning it is allowed but you lose the TRUTH ending.)
+ 3. Now Mother calls "dinner's ready" and the clock shows 7:59.
+    You have 60 SECONDS.
+ 4. Go to the DINING TABLE (right outside the study door) and press E
+    on YOUR CHAIR ("Your chair"). Done - the exit opens: it is the
+    door in the HALL right behind where you started. Walk out.
+
+  NOTE: you CANNOT sit before reading the letter ("Mummy is still
+  cooking") - that is normal, do the study first.
+
+  The photographs (sofa, pooja shelf, bedroom) and the cassette (on the
+  side table next to the bed, back-right room; play it on the player in
+  the living room) are story only. They are how you learn the code
+  1406 - you can skip them.
+
+!!! MOTHER - how most people lose Floor 4 !!!
+  The woman with no face walks between the kitchen and the table.
+  RULE: never stand IN FRONT OF HER, CLOSE (within ~2 metres) for more
+  than 1.5 seconds. If she stops and her face turns toward you, MOVE
+  AWAY / step to her side immediately.
+  -> Keep away from her path. Wait in another room until she has
+     walked past, then go behind her.
+  If she "tries to look" for 1.5 s, you fall to Floor 3.
+  Being late for dinner (more than 60 s after the letter) also drops
+  you to Floor 3.
+
+
+---------------------------------------------------------------------
+ FLOOR 5 - THE HUNT   (deadly - death restarts from the last fuse)
+---------------------------------------------------------------------
+
+Goal: find 3 FUSES, put them in the HOIST PANEL, ride the hoist up.
+
+The Supervisor is here. It is BLIND, but it hunts by EITHER LIGHT OR
+SOUND - which one is chosen randomly for each game.
+
+FIND OUT WHICH (do this first, from a safe distance):
+  Every ~24 seconds two "lures" happen:
+   1. a work lamp FLARES and sputters ("a work lamp sputters and flares")
+   2. ~7 seconds later a BUCKET CLATTERS ("somewhere a bucket falls")
+  Watch where the Supervisor walks to:
+   - it goes to the FLARING LAMP -> it hunts by LIGHT
+   - it goes to the BUCKET NOISE -> it hunts by SOUND
+
+IF IT HUNTS BY LIGHT:
+  Turn your TORCH OFF (F) whenever it is anywhere near you or facing
+  your way (it can notice a torch up to 22 m away). Walk normally.
+  Use a diya sparingly (it does not attract it, but dread rises fast
+  with the torch off, so move quickly).
+IF IT HUNTS BY SOUND:
+  CROUCH-WALK (Ctrl) near it. NEVER run near it. Avoid the dark shiny
+  PUDDLES (loud splash) and the loose METAL SHEETS on the floor (loud
+  clang). It hears up to 18 m, less through walls.
+
+THE 3 FUSES:
+  1. STORE ROOM: the small room on the RIGHT side, near the back. The
+     fuse is on a shelf inside.
+  2. REBAR: on the ground in the open, right of the centre, a little in
+     front of you.
+  3. SCAFFOLD: far LEFT, at the BACK, up on the scaffold platform.
+  Each fuse you pick up is a CHECKPOINT (if you die you keep it).
+
+THE HOIST PANEL: at the FAR (back) wall, just right of the middle.
+  Press E with all 3 fuses -> the hoist works -> you go up.
+
+If it starts chasing you (red lamp on its helmet, heavy running): RUN
+(it is slower than your run) and break its line - go around columns,
+then hide in one of the three lockers on the side walls.
+
+
+---------------------------------------------------------------------
+ FLOOR 6 - THE INVERSION   (deadly)
+---------------------------------------------------------------------
+
+You walk on the ceiling. YOUR SHADOW repeats everything you do exactly
+3 SECONDS LATER (it stands where you were 3 seconds ago).
+
+The rule board here is written backwards - hold Q (phone camera) to
+read it if you want.
+
+DOOR A (two glowing plates, left and right, about 5 m apart):
+  1. Stand on the LEFT plate for a moment.
+  2. WALK straight to the RIGHT plate (takes ~2 s) and STAY on it.
+  3. 3 seconds after you left the left plate, your shadow is standing on
+     it -> both plates are held -> door A opens.
+
+DOOR B (two plates further in, with a GLASS WALL between them):
+  You must go AROUND the end of the glass wall, so the path is long.
+  1. Stand on one plate for a moment.
+  2. RUN (Shift) around the end of the glass wall to the other plate
+     and stand on it. You must arrive within 3 seconds. If you walk,
+     your shadow has already left the first plate.
+  3. Door B opens.
+
+THEN THE SHADOW TURNS ON YOU ("your shadow stops moving"). It now
+chases you at 2.3 m/s (slightly slower than your walk). If it touches
+you (gets within ~0.7 m) you die.
+
+TRAP IT - the MIRROR ROOM:
+  Ahead (past door B) is a small square room with mirror walls and an
+  open doorway at the FRONT and at the BACK. The LEVER is just behind
+  the room, on the RIGHT.
+  1. Let the shadow follow you (don't run far ahead - it must stay
+     close behind you).
+  2. WALK into the mirror room through the front doorway, straight
+     through, and out of the back doorway.
+  3. Go right to the lever. When the shadow is INSIDE the mirror room
+     and YOU are OUTSIDE it, press E on the lever. The doors slam - it
+     is trapped. (If you pull it too early or too late the doors open
+     again after a moment; lead it back through and try again.)
+  Then go to the stairs.
+
+
+---------------------------------------------------------------------
+ FLOOR 7 - THE COLLAPSE   (deadly)
+---------------------------------------------------------------------
+
+The moment of the collapse, frozen: rubble hangs in the air. Two rules
+that fight each other:
+
+ RULE 1 - "Do not look at it": the dark figure on the raised PLATFORM
+   in the MIDDLE of the floor. If it is in the CENTRE of your view you
+   hear a rising whine ("LOOK AWAY") - you have about 1.6 SECONDS in
+   total before you die. Looking away slowly resets it.
+ RULE 2 - "Do not look away from them": six frozen WORKERS stand
+   around the edges. When they are in front of you they freeze. When
+   they are NOT in front of you, they creep toward you (1.1 m/s, much
+   slower than you). If one reaches you (under 1 m) you die. You hear
+   scraping behind you when they move.
+
+FAST ROUTE (ESCAPE ending only - no workers freed):
+  The STAIRS are on the FAR wall and are OPEN from the start.
+  The platform with the figure is right between you and the stairs,
+  so DON'T walk straight there.
+  -> RUN along the LEFT or RIGHT side of the room, looking at the side
+     walls / the floor ahead of you, NOT at the centre. Curve in to the
+     stairs door at the end. It takes about 6-8 seconds of running; the
+     workers can't catch you in that time.
+
+GOOD-ENDING ROUTE (free all six workers - needs the 6 ID cards from
+Floor 1; if you lost some, spare cards lie on the floor near each
+worker):
+  1. Walk up to a worker while LOOKING AT HIM (he stays frozen).
+  2. Press E -> you give back his ID card -> he is freed and vanishes.
+  3. Every few seconds turn around and sweep your view across the room
+     so the others freeze again. Keep your eyes LOW and away from the
+     centre platform while turning.
+  4. Do the workers on one side first, then the other side. Then the
+     stairs on the far wall.
+
+
+---------------------------------------------------------------------
+ FLOOR 8 - THE ROOF   (deadly)
+---------------------------------------------------------------------
+
+No rules. Papa waits at the end of the crane. The WATER TANK stands
+on tall legs ahead-LEFT.
+
+1. As soon as you walk a few steps forward, the Supervisor comes up the
+   stairs BEHIND you. RUN immediately (Shift) - it runs 4.4 m/s, you
+   run 5.2 m/s. If you walk you will be caught.
+2. Run straight to the water tank (ahead-left). The roof COLLAPSES
+   BEHIND YOU as you go - never turn back.
+3. The LADDER is on the side of the tank that faces you. Press E on it
+   - you climb up automatically. The tank top is a CHECKPOINT. It
+   cannot climb.
+4. From the tank top, walk along the CATWALK (to the right) over to the
+   crane platform where Papa is. Walk up to him.
+5. Choose:
+    "Run for the door. (ESCAPE)"  - always possible. Normal ending.
+    "Read their names out loud. (TRUTH)"  - the real ending. Only
+        possible if you KEPT the letter (Floor 4) AND freed ALL SIX
+        workers (Floor 7). Otherwise it is greyed out.
+
+
+---------------------------------------------------------------------
+ THE TWO ENDINGS
+---------------------------------------------------------------------
+ ESCAPE: you wake in another building's lobby at 3:33. The loop goes on.
+ TRUTH:  Floor 4 letter KEPT + Floor 7 all six workers FREED.
+         You read the six names and wake in the real world.
+
+ Any ending unlocks NEW GAME+ / NIGHT SHIFT (harder, darker, extra lying
+ rules) on the title screen.
+
+
+---------------------------------------------------------------------
+ SECRET: FLOOR 9
+---------------------------------------------------------------------
+ Finish a whole run WITHOUT EVER FALLING A FLOOR (no mistakes on G-4,
+ no breakdowns). "Floor 9" then appears on the title screen. There is
+ no danger there: touch each storey of the little tower model on the
+ table to remember every floor.
+
+
+---------------------------------------------------------------------
+ QUICK CHECKLIST (the shortest way to finish)
+---------------------------------------------------------------------
+ [ ] Settings: Scare intensity 0.5 if you keep breaking down
+ [ ] Torch always ON, spare batteries picked up, diyas used when red
+ G  register -> booth -> cabinet 333 -> stairs
+ 1  6 items to 6 lockers (keep ID cards); "25" on screens -> back to
+    the entrance tiles within 40 s
+ 2  learn the first pass; different = walk back to lobby, same = walk
+    to the end; never run when knocking; 8 in a row -> red 213 left
+ 3  pages fast; fuse box whenever power < 50%; look straight at the
+    reader; blackout -> use a fuse box
+ 4  study 1406 -> letter KEEP -> sit at your chair within 60 s;
+    stay out of Mother's face
+ 5  watch the lures -> light: torch off near it / sound: crouch, no
+    puddles; 3 fuses -> hoist panel (back wall)
+ 6  plates A walk, plates B RUN around the glass; lead the shadow
+    through the mirror room, lever when it's inside and you're out
+ 7  don't look at the centre; run along a side wall to the stairs
+    (free the six workers with their cards for TRUTH)
+ 8  RUN to the tank, ladder, catwalk, Papa -> choose
+=====================================================================
