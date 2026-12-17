@@ -3,10 +3,11 @@ config_version=5
 [application]
 
 config/name="The Ascent"
+config/quit_on_go_back=false
 run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.png"
-config/version="0.11.0"
+config/version="0.12.0"
 config/description="First-person paranormal survival horror. Climb Meridian Tower — every floor has rules, and some of them lie."
 
 [autoload]
@@ -17,8 +18,8 @@ GameState="*res://scripts/autoload/game_state.gd"
 
 [display]
 
-window/size/viewport_width=1600
-window/size/viewport_height=900
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
@@ -43,3 +44,7 @@ anti_aliasing/quality/use_debanding=true
 lights_and_shadows/positional_shadow/atlas_size=4096
 environment/volumetric_fog/volume_size=96
 environment/volumetric_fog/volume_depth=96
+
+[input_devices]
+
+sensors/enable_gyroscope=true

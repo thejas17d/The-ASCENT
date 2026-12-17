@@ -29,6 +29,7 @@ const DEFAULT_SETTINGS := {
 	"vol_master": 1.0, "vol_sfx": 1.0, "vol_ambience": 1.0,
 	"touch_controls": 0,        # 0 auto (phones), 1 always, 2 never
 	"touch_sensitivity": 1.0,
+	"brightness": 1.0,          # exposure multiplier (Settings → Brightness)
 	"gyro": false,              # tilt the phone to look
 	"haptics": true,
 	"auto_level": -1,           # remembered Auto quality (set when Auto steps down)
@@ -89,7 +90,11 @@ func floor_available(n: int) -> bool:
 
 ## Night Shift, Daily and Floor 9 helpers -------------------------------
 ## On-screen touch controls: automatic on phones, forceable in Settings.
+## A mobile game: touch controls everywhere. Keyboard + mouse remain only as a
+## development fallback inside the Godot editor (and for the test suites).
 func touch_active() -> bool:
+	if not OS.has_feature("editor"):
+		return true
 	match int(settings.get("touch_controls", 0)):
 		1: return true
 		2: return false
@@ -219,6 +224,8 @@ func apply_settings() -> void:
 	if q != Graphics.quality or not _applied_once:
 		Graphics.apply(q)
 	_applied_once = true
+	if Graphics.env:
+		Graphics.configure(Graphics.env)     # brightness etc. apply live
 	if not Graphics.is_mobile() and DisplayServer.get_name() != "headless":
 		var want := DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if settings.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 		var cur := DisplayServer.window_get_mode()

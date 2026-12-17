@@ -112,5 +112,12 @@ See `docs/MOBILE_BUILD.md`.
 - [x] Test guard is crash-proof (backup on disk, restored by the next run)
 - [x] `tests/test_visuals.gd` — 49 checks; all suites: 376 pass
 - [ ] Not done: phone ring / whispers are still synthesised (no licensed recordings found); baked lighting; real-phone test
+
+## Phase 12 — mobile-only + bug hunt ✅ (v0.12.0)
+- [x] Touch is the only control scheme in the released game (keyboard/mouse only inside the editor); all hints name the on-screen buttons; PC-only settings removed; dev "Test" level hidden; Windows build dropped from CI
+- [x] Phone fixes: Android back pauses (no longer quits), auto-pause when the app loses focus, gyroscope actually enabled, UI 25 % larger (720p canvas, finger-sized buttons), notch-safe buttons, no dead spot under the hidden BREATH button, crouch shows its state, look while hiding, pages close on finger-up, controls hide while reading, credits scroll by drag, settings centred
+- [x] Phone visuals: the opening scene was black/grey on the Mobile renderer (depth fog) — fixed; lamp light pools on phones; thinner fog, brighter base exposure; new Brightness setting
+- [x] Gameplay bugs from an independent review: dread no longer builds during dialogs/cutscenes (could kill you mid-ending), stairwell is safe, the Supervisor notices you hiding on Floors 3 and 5, voice notes no longer erase scares, Floor 8 ending can't be interrupted or doubled, ladder can't race a death, 25th chair re-arms, no duplicate letter/key, no stray pages on a solved Floor 3
+- [x] `tests/test_fixes.gd` — 23 checks; `tests/phone_tour.gd`; all suites: 426 pass
 ## Phase 7 — touch controls, gyro, haptics, Android export
 ## Phase 8 — QA and release checklist

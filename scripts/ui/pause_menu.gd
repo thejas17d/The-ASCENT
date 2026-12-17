@@ -1,5 +1,7 @@
 extends CanvasLayer
-## Esc / P: pause with Resume · Settings · Main Menu · Quit. Runs while paused.
+## II button / Android back: pause with Resume · Settings · Main Menu · Quit.
+## Also pauses by itself when the app loses focus or goes to the background
+## (notification shade, a call, switching apps). Runs while paused.
 
 const UiTheme := preload("res://scripts/ui/ui_theme.gd")
 const Settings := preload("res://scripts/ui/settings_panel.gd")
@@ -36,7 +38,8 @@ func _ready() -> void:
 	_root.visible = false
 
 func _button(text: String, cb: Callable) -> void:
-	var b := Button.new(); b.text = text; b.custom_minimum_size.y = 46
+	var b := Button.new(); b.text = text; b.custom_minimum_size = Vector2(360, 72)
+	b.add_theme_font_size_override("font_size", 26)
 	b.pressed.connect(cb); _menu.add_child(b)
 
 func is_open() -> bool:
@@ -65,6 +68,27 @@ func _open_settings() -> void:
 		_settings.queue_free(); _settings = null
 		_menu.visible = true)
 	_root.add_child(_settings)
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_GO_BACK_REQUEST:      # Android back: pause / step back out of a menu
+			_back()
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
+			if not is_open() and _can_pause():
+				open()
+
+func _can_pause() -> bool:
+	var fl := get_parent()
+	return fl != null and not ("finished" in fl and fl.finished)
+
+func _back() -> void:
+	if not is_open():
+		if _can_pause():
+			open()
+	elif _settings:
+		_settings.closed.emit()
+	else:
+		close()
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("pause"):

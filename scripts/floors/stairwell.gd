@@ -104,6 +104,12 @@ func complete_floor() -> void:
 func world_root() -> Node3D: return self
 func floor_lights() -> Array: return kit.lights
 func surface_at(_p: Vector3) -> String: return "concrete"
+## Between floors nothing can hurt you: dread can't build here, and a breakdown
+## (carried in from the floor below) just steadies you instead of a fall.
+func in_safe_zone() -> bool: return true
+func on_breakdown() -> void:
+	Dread.reset(40.0)
+
 ## A concrete shaft: every step rings up and down the stairs.
 func acoustics() -> Array: return [0.72, 0.18, 0.42, 20]
 

@@ -171,7 +171,10 @@ func _initialize() -> void:
 	check("[E]" not in f.hud._panel_text.text, "paper pages name the USE button")
 	var tap := InputEventMouseButton.new(); tap.button_index = MOUSE_BUTTON_LEFT; tap.pressed = true
 	f.hud._panel.gui_input.emit(tap)
-	check(not f.hud.panel_open(), "tapping a page puts it down")
+	check(f.hud.panel_open(), "a finger landing on a page doesn't drop it (joystick/look touches)")
+	var lift := InputEventMouseButton.new(); lift.button_index = MOUSE_BUTTON_LEFT; lift.pressed = false
+	f.hud._panel.gui_input.emit(lift)
+	check(not f.hud.panel_open(), "tapping a page (finger lifts) puts it down")
 	f.queue_free(); await wait(0.2)
 	# textures
 	var Mat = load("res://scripts/systems/mat_lib.gd")
@@ -188,7 +191,8 @@ func _initialize() -> void:
 	await process_frame
 	var labels := []
 	_collect_labels(sp, labels)
-	check(labels.has("Look sensitivity (mouse)") and labels.has("Touch controls") and labels.has("Gyroscope look") and labels.has("Vibration"), "settings have a Mobile section")
+	check(labels.has("Look sensitivity") and labels.has("Gyroscope look (tilt the phone)") and labels.has("Vibration") and labels.has("Brightness"), "settings are phone settings: look, gyro, vibration, brightness")
+	check(not labels.has("Fullscreen  (F11)"), "no PC-only settings")
 	sp.queue_free()
 	for a in ["move_left", "move_right", "move_forward", "move_back", "run", "crouch"]:
 		Input.action_release(a)

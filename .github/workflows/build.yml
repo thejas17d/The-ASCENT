@@ -1,6 +1,6 @@
 name: Build game
 
-# Builds the Android phone APK and the Windows game with Godot 4.4.1 on every
+# Builds the Android phone APK with Godot 4.4.1 on every
 # push to main (or by hand from the Actions tab), uploads them as artifacts,
 # and attaches them to a rolling "Latest build" pre-release so the APK can be
 # downloaded straight onto a phone from the Releases page.
@@ -129,23 +129,12 @@ jobs:
           test -s build/TheAscent-phone.apk
           ls -la build/TheAscent-phone.apk
 
-      - name: Export Windows build
-        run: |
-          set -e
-          mkdir -p build/windows
-          ~/godot/godot --headless --path . --export-release "Windows Desktop" build/windows/TheAscent.exe
-          test -s build/windows/TheAscent.exe
-          cd build/windows && zip -q -r ../TheAscent-windows.zip . && cd ../..
-          ls -la build/TheAscent-windows.zip
-
       # ---------------------------------------------------------------- publish
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: TheAscent-${{ github.sha }}
-          path: |
-            build/TheAscent-phone.apk
-            build/TheAscent-windows.zip
+          path: build/TheAscent-phone.apk
           retention-days: 30
           compression-level: 0
 
@@ -158,11 +147,9 @@ jobs:
           VERSION=$(grep -m1 '^config/version=' project.godot | cut -d'"' -f2)
           gh release delete latest-build --yes --cleanup-tag || true
           gh release create latest-build \
-            build/TheAscent-phone.apk build/TheAscent-windows.zip \
+            build/TheAscent-phone.apk \
             --target "$GITHUB_SHA" --prerelease \
             --title "Latest build — v${VERSION} (${GITHUB_SHA::7})" \
             --notes "Built automatically from \`${GITHUB_SHA::7}\` on $(date -u '+%Y-%m-%d %H:%M UTC').
 
-          **Phone:** open this page on your Android phone, tap **TheAscent-phone.apk**, then open the download and allow *Install unknown apps* for your browser. (arm64 phones; debug-signed test build.)
-
-          **Windows:** download **TheAscent-windows.zip**, unzip, run \`TheAscent.exe\` (keep \`TheAscent.pck\` next to it)."
+          Open this page on your Android phone, tap **TheAscent-phone.apk**, then open the download and allow *Install unknown apps* for your browser. (arm64 phones; debug-signed test build.)"

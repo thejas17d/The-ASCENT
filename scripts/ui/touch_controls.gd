@@ -54,6 +54,8 @@ func _layout() -> void:
 		b.queue_free()
 	buttons.clear()
 	var s := _screen()
+	var inset := _safe_inset()      # keep clear of notches / camera cut-outs
+	s.x -= inset.y
 	_button("use", "interact", "USE", Vector2(s.x - 140, s.y - 150), 72)
 	_button("torch", "flashlight", "TORCH", Vector2(s.x - 290, s.y - 110), 50)
 	_button("crouch", "", "CROUCH", Vector2(s.x - 140, s.y - 320), 50)
@@ -63,9 +65,19 @@ func _layout() -> void:
 	_button("voice", "voice", "VOICE", Vector2(s.x - 190, s.y - 470), 40)
 	_button("reload", "reload", "BATT", Vector2(s.x - 70, s.y - 560), 40)
 	_button("chalk", "chalk", "CHALK", Vector2(s.x - 300, s.y - 400), 40)
-	_button("bag", "inventory", "BAG", Vector2(80, 80), 44)
+	_button("bag", "inventory", "BAG", Vector2(80 + inset.x, 80), 44)
 	_button("pause", "pause", "II", Vector2(s.x - 70, 70), 40)
 	buttons["crouch"].pressed.connect(_toggle_crouch)
+	_show_crouch()
+
+## Left/right insets (viewport pixels) of the display's safe area.
+func _safe_inset() -> Vector2:
+	var safe := DisplayServer.get_display_safe_area()
+	var scr := DisplayServer.screen_get_size()
+	if scr.x <= 0 or safe.size.x <= 0 or safe.size.x >= scr.x:
+		return Vector2.ZERO
+	var k := _screen().x / float(scr.x)
+	return Vector2(safe.position.x * k, (scr.x - safe.end.x) * k)
 
 func _button(id: String, action: String, text: String, center: Vector2, r: float) -> void:
 	var b := TouchScreenButton.new()
@@ -81,7 +93,7 @@ func _button(id: String, action: String, text: String, center: Vector2, r: float
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.size = Vector2(r * 2, r * 2)
-	l.add_theme_font_size_override("font_size", int(r * 0.36))
+	l.add_theme_font_size_override("font_size", int(r * 0.42))
 	l.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
 	b.add_child(l)
 	b.set_meta("radius", r)
@@ -123,6 +135,8 @@ func _disc(r: float, fill: Color, ring: Color) -> Control:
 
 func on_button(pos: Vector2) -> bool:
 	for b in buttons.values():
+		if not b.visible:
+			continue          # a hidden button (BREATH when not hiding) is not a dead spot
 		var r: float = b.get_meta("radius")
 		if (b.position + Vector2(r, r)).distance_to(pos) <= r * 1.1:
 			return true
@@ -134,6 +148,12 @@ func _toggle_crouch() -> void:
 		Input.action_press("crouch")
 	else:
 		Input.action_release("crouch")
+	_show_crouch()
+
+## Crouch is a toggle: show when it's on.
+func _show_crouch() -> void:
+	if buttons.has("crouch"):
+		buttons.crouch.modulate = Color(1.0, 0.75, 0.35) if crouch_latched else Color.WHITE
 
 # ---------------------------------------------------------------- input
 func _input(e: InputEvent) -> void:

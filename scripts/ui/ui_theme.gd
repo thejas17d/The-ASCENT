@@ -10,7 +10,7 @@ static func get_theme() -> Theme:
 	if _theme:
 		return _theme
 	var t := Theme.new()
-	t.default_font_size = 20
+	t.default_font_size = 22
 	var Fonts := preload("res://scripts/ui/fonts.gd")
 	if Fonts.ui(400):
 		t.default_font = Fonts.ui(400)

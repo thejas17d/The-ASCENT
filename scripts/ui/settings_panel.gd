@@ -33,23 +33,22 @@ func _ready() -> void:
 	q.selected = int(s.quality) + 1
 	q.item_selected.connect(func(i): _apply("quality", i - 1))
 	_row(box, "Graphics quality", q)
-	_check(box, "Fullscreen  (F11)", "fullscreen")
+	_slider(box, "Brightness", "brightness", 0.7, 1.6)
 	_slider(box, "Film grain", "grain", 0.0, 1.5)
 	_check(box, "Reduced flashing", "reduced_flashing")
 
 	_section(box, "Controls")
-	_slider(box, "Look sensitivity (mouse)", "sensitivity", 0.3, 2.5)
-
-	_section(box, "Mobile")
-	var t := OptionButton.new()
-	for o in ["Auto (phones)", "Always", "Never"]:
-		t.add_item(o)
-	t.selected = int(s.get("touch_controls", 0))
-	t.item_selected.connect(func(i): _apply("touch_controls", i))
-	_row(box, "Touch controls", t)
-	_slider(box, "Touch look sensitivity", "touch_sensitivity", 0.3, 2.5)
-	_check(box, "Gyroscope look", "gyro")
+	_slider(box, "Look sensitivity", "touch_sensitivity", 0.3, 2.5)
+	_check(box, "Gyroscope look (tilt the phone)", "gyro")
 	_check(box, "Vibration", "haptics")
+	if OS.has_feature("editor"):      # development: keyboard + mouse fallback
+		var t := OptionButton.new()
+		for o in ["Auto (phones)", "Always", "Never"]:
+			t.add_item(o)
+		t.selected = int(s.get("touch_controls", 0))
+		t.item_selected.connect(func(i): _apply("touch_controls", i))
+		_row(box, "Touch controls (editor)", t)
+		_slider(box, "Mouse sensitivity (editor)", "sensitivity", 0.3, 2.5)
 
 	_section(box, "Horror & accessibility")
 	_slider(box, "Scare intensity", "scare_intensity", 0.5, 1.5)
@@ -61,18 +60,24 @@ func _ready() -> void:
 	_slider(box, "Ambience volume", "vol_ambience", 0.0, 1.0)
 
 	var hint := Label.new()
-	hint.text = "Ultra renders at native resolution (UHD on a 4K display)."
+	hint.text = "Auto picks the best quality your phone runs smoothly. Raise Brightness if you can't see."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	hint.add_theme_color_override("font_color", UiTheme.DIM)
 	hint.add_theme_font_size_override("font_size", 15)
 	box.add_child(hint)
-	if not OS.has_feature("mobile"):
+	if OS.has_feature("editor"):
 		var logs := Button.new(); logs.text = "Open log folder (for bug reports)"
 		logs.pressed.connect(func(): OS.shell_open(ProjectSettings.globalize_path("user://logs")))
 		box.add_child(logs)
-	var back := Button.new(); back.text = "Back"
+	var back := Button.new(); back.text = "Back"; back.custom_minimum_size.y = 64
 	back.pressed.connect(func(): closed.emit())
 	box.add_child(back)
 	back.call_deferred("grab_focus")
+	call_deferred("_recenter")
+
+## Centre once the panel knows its real size (it is built before it has one).
+func _recenter() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_KEEP_SIZE)
 
 func _apply(key: String, value) -> void:
 	GameState.settings[key] = value
@@ -88,6 +93,8 @@ func _section(box: Node, t: String) -> void:
 func _row(box: Node, label: String, ctrl: Control) -> void:
 	var h := HBoxContainer.new()
 	var l := Label.new(); l.text = label; l.custom_minimum_size.x = 260
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	h.custom_minimum_size.y = 56
 	h.add_child(l)
 	ctrl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(ctrl)
@@ -106,6 +113,6 @@ func _slider(box: Node, label: String, key: String, lo: float, hi: float) -> voi
 	var sl := HSlider.new()
 	sl.min_value = lo; sl.max_value = hi; sl.step = 0.05
 	sl.value = float(GameState.settings[key])
-	sl.custom_minimum_size.y = 24
+	sl.custom_minimum_size.y = 48
 	sl.value_changed.connect(func(v): _apply(key, v))
 	_row(box, label, sl)

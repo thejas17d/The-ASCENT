@@ -67,8 +67,9 @@ func _build() -> void:
 	# torn pages on shelves and desks
 	var page_spots := [Vector3(-8.0, 0.69, -2.7), Vector3(4.0, 1.24, 1.3), Vector3(-3.5, 0.14, 5.3),
 		Vector3(9.0, 1.24, -6.7), Vector3(-6.0, 1.79, -10.7), Vector3(2.5, 0.8, -14.5)]
-	for i in PAGES:
-		kit.item("r_page_%d" % i, "torn page", page_spots[i], "page", Color(0.85, 0.8, 0.68))
+	if not GameState.solved_floor(3):
+		for i in PAGES:
+			kit.item("r_page_%d" % i, "torn page", page_spots[i], "page", Color(0.85, 0.8, 0.68))
 	kit.board(Vector3(-3.0, 1.6, 15.88), PI, rules.rules)
 	for b in [Vector3(-10.8, 0, 12.5), Vector3(-10.4, 0, 13.4), Vector3(10.6, 0, -13.8), Vector3(1.4, 0, 9.5), Vector3(-1.5, 0, -6.2)]:
 		kit.prop("cardboard_box_01", b + Vector3(0, 0.17, 0), randf() * TAU)
@@ -231,6 +232,15 @@ func end_blackout() -> void:
 	blackout = false
 	subtitle("(somewhere in the aisles, heavy footsteps retreat)", 3)
 	_place_watcher(randi() % watch_spots.size())
+
+## Hiding in front of it doesn't work: if it watched you climb in, it checks there;
+## and it learns the kind of place you keep hiding in.
+func on_player_hid(spot: Node3D) -> void:
+	if sup == null or not is_instance_valid(sup):
+		return
+	var p: Dictionary = sup.last_perception
+	var seen: bool = sup.state == Supervisor.S.CHASE and (p.get("seen", false) or p.get("light", false) or p.get("heard", false))
+	sup.note_player_hid(str(spot.get_meta("hide_kind", "")), seen)
 
 func floor_lights() -> Array: return kit.lights
 func surface_at(_p: Vector3) -> String: return "concrete"

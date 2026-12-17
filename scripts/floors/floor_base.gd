@@ -218,7 +218,7 @@ func _process(d: float) -> void:
 	var pr := "" if player.ui_lock else player.prompt()
 	hud.set_prompt(pr)
 	if touch:
-		touch.visible = not (pause_menu.is_open() or hud.dialog_open() or finished)
+		touch.visible = not (pause_menu.is_open() or hud.dialog_open() or hud.panel_open() or finished)
 		touch.buttons.breath.visible = player.hiding
 	hud.set_phone(player.phone_up)
 	hud.set_hiding(player.hiding)
@@ -236,7 +236,7 @@ func _process(d: float) -> void:
 			if is_instance_valid(dy.node):
 				dy.node.queue_free()
 			diyas.erase(dy)
-	if not busy:
+	if not busy and player.input_enabled and not hud.dialog_open():
 		Dread.tick(d, not player.light_on(), in_safe_zone(), player.hiding)
 	player.shake = Dread.value / 100.0
 	hud.set_dread(Dread.value)
@@ -268,7 +268,9 @@ func play_voice_note() -> bool:
 	var sets: Array = JSON.parse_string(FileAccess.open("res://data/story/voice_notes.json", FileAccess.READ).get_as_text())
 	var lines: Array = sets[used % sets.size()]
 	var tw := create_tween()
-	tw.tween_method(func(v): Dread.reset(v), Dread.value, max(0.0, Dread.value - 35.0), 6.0)
+	var last := [Dread.value]
+	tw.tween_method(func(v: float):
+		Dread.add(v - last[0]); last[0] = v, Dread.value, max(0.0, Dread.value - 35.0), 6.0)
 	for ln in lines:
 		hud.message(str(ln), 3.0)
 		await get_tree().create_timer(3.0, false).timeout

@@ -352,8 +352,9 @@ func lamp(pos: Vector3, kind := "tube", col := Color(1.0, 0.87, 0.68), energy :=
 	lights.append(l)
 	# Forward+: a shadow-casting downlight under tubes and bulbs gives each fixture
 	# a real pool of light (and furniture its shadow); the omni becomes soft fill.
-	# Phones skip it (the Mobile renderer caps lights per object).
-	if kind != "work" and Graphics.forward_plus():
+	# On phones too (no shadows there): batched cells keep each mesh under the
+	# Mobile renderer's 8-spot-lights-per-object limit.
+	if kind != "work":
 		var s := preload("res://scripts/world/follow_light.gd").new()
 		s.ratio = 4.0
 		s.spot_range = rng * 0.85; s.spot_angle = 48.0

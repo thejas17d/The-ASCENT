@@ -50,7 +50,7 @@ func _ready() -> void:
 	_msg.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_msg.offset_top = 50; _msg.offset_left = 120; _msg.offset_right = -120
 	_msg.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_status = _label("", 16)
+	_status = _label("", 18)
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_status.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_status.offset_left = 28; _status.offset_top = -46; _status.offset_right = 700
@@ -79,7 +79,7 @@ func _ready() -> void:
 		_panel_text.add_theme_font_override("font", Fonts.typewriter())
 	_panel.add_child(_panel_text); _panel.visible = false
 	_panel.gui_input.connect(func(e):     # phones: tap the page to put it down
-		if GameState.touch_active() and (e is InputEventScreenTouch or e is InputEventMouseButton) and e.pressed:
+		if GameState.touch_active() and (e is InputEventScreenTouch or e is InputEventMouseButton) and not e.pressed:
 			hide_panel(); _panel.accept_event())
 	add_child(_panel)
 	# floor title card (centre) and the torch battery gauge (bottom left)
@@ -158,7 +158,8 @@ func _process(d: float) -> void:
 	post.set_shader_parameter("tear", clamp(_tear_t, 0.0, 1.0) if flashing_ok else 0.0)
 	post.set_shader_parameter("grain", 0.045 * float(GameState.settings.get("grain", 1.0)))
 
-## Keyboard hints -> on-screen button names when touch controls are active.
+## Keyboard hints -> on-screen button names (the game is touch-only; the
+## [E]-style source strings are kept so the editor's keyboard fallback reads them).
 const TOUCH_TEXT := [
 	["Hold [Space] to hold your breath", "Hold the BREATH button to hold your breath"],
 	["hold [Space] hold breath", "hold BREATH"],
@@ -169,7 +170,7 @@ const TOUCH_TEXT := [
 	["[R]", "BATT"], ["[C]", "CHALK"], ["[G]", "DIYA"], ["[V]", "VOICE"], ["[Ctrl]", "CROUCH"], ["[Tab]", "BAG"],
 ]
 static func controls_text(t: String) -> String:
-	if not GameState.touch_active():
+	if OS.has_feature("editor") and not GameState.touch_active():
 		return t
 	for r in TOUCH_TEXT:
 		t = t.replace(r[0], r[1])
@@ -296,7 +297,7 @@ func ask_code(title: String, length := 4) -> String:
 	var grid := GridContainer.new(); grid.columns = 3
 	v.add_child(grid)
 	for k in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "OK"]:
-		var b := Button.new(); b.text = k; b.custom_minimum_size = Vector2(84, 48)
+		var b := Button.new(); b.text = k; b.custom_minimum_size = Vector2(104, 68)
 		b.pressed.connect(func():
 			if k == "OK": _finish_dialog(edit.text)
 			elif k == "⌫": edit.text = edit.text.left(-1)
@@ -329,7 +330,7 @@ func ask_choice(title: String, options: Array) -> int:
 	v.add_child(t)
 	for i in options.size():
 		var o = options[i]
-		var b := Button.new(); b.custom_minimum_size.y = 50
+		var b := Button.new(); b.custom_minimum_size.y = 64
 		b.text = o if o is String else str(o.text)
 		b.disabled = o is Dictionary and o.get("disabled", false)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD

@@ -26,8 +26,8 @@ func _ready() -> void:
 	add_child(shade)
 	_box = VBoxContainer.new()
 	_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
-	_box.offset_left = 120; _box.offset_right = 560; _box.offset_top = -330; _box.offset_bottom = 330
-	_box.add_theme_constant_override("separation", 10)
+	_box.offset_left = 90; _box.offset_right = 560; _box.offset_top = -340; _box.offset_bottom = 340
+	_box.add_theme_constant_override("separation", 8)
 	add_child(_box)
 	var t := Label.new(); t.text = "THE ASCENT"
 	t.add_theme_font_size_override("font_size", 72)
@@ -53,7 +53,8 @@ func _ready() -> void:
 	if GameState.unlocks.get("floor9", false):
 		_button("Floor 9", _floor9)
 	_button("Memories  (%d / %d)" % [Memories.found().size(), Memories.all().size()], _open_memories)
-	_button("Test: The Supervisor", func(): get_tree().change_scene_to_file("res://scenes/dev/supervisor_test.tscn"))
+	if OS.has_feature("editor"):     # development only: not in the released game
+		_button("Test: The Supervisor", func(): get_tree().change_scene_to_file("res://scenes/dev/supervisor_test.tscn"))
 	_button("Settings", _open_settings)
 	_button("Credits", _open_credits)
 	_button("Quit", func(): get_tree().quit())
@@ -107,7 +108,8 @@ func _exit_tree() -> void:
 	preload("res://scripts/world/props.gd").release()
 
 func _button(text: String, cb: Callable) -> Button:
-	var b := Button.new(); b.text = text; b.custom_minimum_size = Vector2(360, 42)
+	var b := Button.new(); b.text = text; b.custom_minimum_size = Vector2(440, 54)
+	b.add_theme_font_size_override("font_size", 24)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.pressed.connect(cb); _box.add_child(b)
 	return b
@@ -198,7 +200,7 @@ func _open_credits() -> void:
 	var body := RichTextLabel.new()
 	body.bbcode_enabled = false
 	body.scroll_active = true
-	body.selection_enabled = true
+	body.selection_enabled = false     # a drag scrolls (phones) instead of selecting text
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_font_size_override("normal_font_size", 17)
 	body.text = Credits.full_text()

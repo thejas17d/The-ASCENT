@@ -265,6 +265,15 @@ func fire_lures() -> void:
 		_lure_phase = 0
 		_lure_t = LURE_EVERY
 
+## Hiding in front of it doesn't work: if it watched you climb in, it checks there;
+## and it learns the kind of place you keep hiding in.
+func on_player_hid(spot: Node3D) -> void:
+	if sup == null or not is_instance_valid(sup):
+		return
+	var p: Dictionary = sup.last_perception
+	var seen: bool = sup.state == Supervisor.S.CHASE and (p.get("seen", false) or p.get("light", false) or p.get("heard", false))
+	sup.note_player_hid(str(spot.get_meta("hide_kind", "")), seen)
+
 func floor_lights() -> Array: return kit.lights
 ## Wet footsteps while standing in a puddle.
 func surface_at(p: Vector3) -> String:

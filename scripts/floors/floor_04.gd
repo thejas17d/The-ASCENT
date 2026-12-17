@@ -359,8 +359,11 @@ func read_letter() -> void:
 func choose_letter(keep: bool) -> void:
 	letter_done = true
 	GameState.choices["letter"] = "kept" if keep else "burned"
-	if keep:
+	if keep and not GameState.collectibles.has("h_letter"):
 		GameState.collectibles.append("h_letter")
+	elif not keep:
+		GameState.collectibles.erase("h_letter")
+	if keep:
 		hud.message("You fold it and keep it against your chest.", 3)
 	else:
 		hud.message("The paper curls in the small flame. Somewhere, a man sighs.", 3)

@@ -258,8 +258,11 @@ func _process(d: float) -> void:
 	# the 25th chair
 	if _extra_due > 0.0 and not extra_chair:
 		_extra_due -= d
-		if _extra_due <= 0.0 and player.global_position.z < -2.0:
-			spawn_extra_chair()
+		if _extra_due <= 0.0:
+			if player.global_position.z < -2.0:
+				spawn_extra_chair()
+			else:
+				_extra_due = 3.0          # wait until you're back in the office
 	if extra_chair:
 		if player.global_position.z > -0.9:
 			resolve_extra_chair()

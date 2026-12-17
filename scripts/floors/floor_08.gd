@@ -214,6 +214,8 @@ func climb() -> void:
 		return
 	player.input_enabled = false
 	await hud.fade_to(1.0, 0.4)
+	if busy:          # caught during the climb: the death wins, no tank checkpoint
+		return
 	_arrive_on_tank()
 	GameState.checkpoint = {"tank": true}
 	GameState.save_game()
@@ -238,6 +240,8 @@ func confront() -> void:
 		return
 	confronted = true
 	player.input_enabled = false
+	if is_instance_valid(sup):
+		sup.deactivate()          # the ending is not interrupted by a catch
 	var lines := [
 		"Papa doesn't turn around. \"You came all the way up.\"",
 		"\"I used to stand here every night of the pour. I could see our window from here.\"",
@@ -255,6 +259,8 @@ func confront() -> void:
 	end_game("escape" if pick == 0 or not can_truth else "truth")
 
 func end_game(ending: String) -> void:
+	if finished:
+		return
 	busy = true
 	finished = true
 	GameState.choices["ending"] = ending

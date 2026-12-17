@@ -29,19 +29,19 @@ start.
    Scary events add a lump: wrong answer on Floor 2 = +22,
    knocking +6, the 25th chair +8, the shadow turning on you +15.
 
-   => KEEP YOUR TORCH ON (F) all the time.
-   => When the screen goes red, STOP, press G to place a diya, and stand
+   => KEEP YOUR TORCH ON (TORCH button) all the time.
+   => When the screen goes red, STOP, tap DIYA to place a diya, and stand
       next to it for 10-15 seconds. It drains dread very fast.
    => You start with 2 diyas and find more lying around. Use them.
 
 2. THE TORCH BATTERY.
    One battery lasts about 2 minutes 20 seconds (0.7% per second).
    The battery gauge is at the bottom-left. When it gets low the torch
-   flickers. Press R to put in a spare battery. Pick up every battery
+   flickers. Tap BATT to put in a spare battery. Pick up every battery
    you see (they glow slightly).
 
 3. TURN DOWN THE DIFFICULTY IF YOU NEED TO.
-   Esc -> Settings -> "Scare intensity". At 0.5 every dread increase is
+   II (pause) -> Settings -> "Scare intensity". At 0.5 every dread increase is
    HALVED. This is the single biggest help if you keep breaking down.
 
 4. CHECKPOINTS.
@@ -52,21 +52,24 @@ start.
    (each fuse on Floor 5, the tank top on Floor 8).
 
 5. HIDING AND HOLDING YOUR BREATH.
-   In a locker or under a desk, hold SPACE to hold your breath. Your
+   In a locker or under a desk, hold the BREATH button to hold your breath. Your
    breath lasts only about 4.5 SECONDS. If it runs out you GASP (loud)
    and get found. So: only hold your breath when the monster is right
    next to your hiding place, and let go before the bar empties.
 
 6. YOUR SPEEDS:  walk 2.6 m/s, run 5.2 m/s, crouch 1.4 m/s.
    The Supervisor (the tall dark worker) chases at 4.4 m/s.
-   => When it chases you, you MUST RUN (Shift). Walking = caught.
+   => When it chases you, you MUST RUN (push the joystick to the edge). Walking = caught.
 
-CONTROLS (PC):  WASD move - Mouse look - Shift run - Ctrl crouch
-  E interact - F torch on/off - R new battery - G place diya
-  C chalk mark - Q phone camera - Space hold breath (when hiding)
-  Tab inventory - Esc pause
-PHONE: left side of screen = move joystick (push to edge = run),
-  right side = look, buttons on the right for everything else.
+CONTROLS (touch - the game is played on your phone):
+  LEFT half of the screen: put your thumb down anywhere = joystick.
+     Push it all the way to the edge = RUN.
+  RIGHT half: drag to look around.
+  Buttons (bottom-right): USE (interact) - TORCH - CROUCH (tap = on/off)
+     PHONE (camera) - CHALK - DIYA - VOICE - BATT (new battery)
+     HOLD BREATH appears only while you are hiding.
+  Top: BAG (inventory) top-left, II (pause) top-right.
+  Android BACK button = pause.
 
 
 ---------------------------------------------------------------------
@@ -78,20 +81,20 @@ room with a glass window), green STAIRS door on the far wall, LIFT on
 the right wall.
 
 STEP 1. Walk to the reception counter. Look at the open book on it
-        (Visitor register) and press E. Close the page (E).
+        (Visitor register) and tap USE. Tap the page to close it.
         -> "BZZT - the security booth door unlocks".
 STEP 2. Go into the booth (door on its left side, facing the lobby).
         On the booth's back-right wall there is a small metal box:
-        the KEY CABINET. Press E, type  3 3 3  (the wall clock is
+        the KEY CABINET. Tap USE, type  3 3 3  (the wall clock is
         stopped at 3:33). You get the stair key.
-STEP 3. Walk to the green STAIRS door on the far wall, press E.
+STEP 3. Walk to the green STAIRS door on the far wall, tap USE.
 
 DO NOT: press "Call the lift" (it sends you back to the entrance and
         changes the floor).
 OPTIONAL: the ringing phone on the counter gives a hint but costs dread.
 
 Stairwell (between every floor): walk up the steps to the door at the
-top, press E. Nothing can hurt you in the stairwell.
+top, tap USE. Nothing can hurt you in the stairwell.
 
 
 ---------------------------------------------------------------------
@@ -105,7 +108,7 @@ Layout: you start in a small TILED entrance area (remember it!).
 Ahead is the office: 12 desks in rows, LOCKERS along the LEFT wall
 (each has a name on it), the stairs door at the BACK-RIGHT corner.
 
-STEP 1. Walk to each desk and pick up the item on it (E).
+STEP 1. Walk to each desk and pick up the item on it (USE).
         The six items and where they go:
 
         ITEM                              LOCKER (left wall)
@@ -117,10 +120,10 @@ STEP 1. Walk to each desk and pick up the item on it (E).
         red union badge ................. BABU RAO
 
         (The photo has no name on it. In the game you find the name by
-        holding Q (phone camera) and looking at the wall above the desk
+        holding up the PHONE (camera button) and looking at the wall above the desk
         where the photo was - "MAHADEV" appears. Now you know.)
 
-STEP 2. Go to the locker with the matching name, press E. The item goes
+STEP 2. Go to the locker with the matching name, tap USE. The item goes
         in and you get that worker's ID CARD. KEEP ALL SIX ID CARDS -
         you need them on Floor 7 for the good ending.
 STEP 3. When all six are returned, go to the stairs (back-right).
@@ -159,7 +162,7 @@ HOW IT WORKS
   A WRONG answer: tally goes back to 0 AND +22 DREAD.
   => 4-5 wrong answers in a row = breakdown = you fall to Floor 1.
      THIS IS THE USUAL REASON PEOPLE LOSE HERE. After a wrong answer,
-     place a diya in the lobby (G) and stand in it until the screen is
+     place a diya in the lobby (DIYA button) and stand in it until the screen is
      clear again before the next pass.
 
 THE FIRST PASS IS ALWAYS NORMAL. Use it to LEARN the corridor: walk
@@ -190,7 +193,7 @@ THE 12 POSSIBLE ANOMALIES (only one at a time):
 
 KNOCKING (the other way to lose here):
   Sometimes a door ahead starts knocking.
-   - NEVER press E on a knocking door ("don't knock back").
+   - NEVER tap USE on a knocking door ("don't knock back").
    - DON'T RUN while it is knocking (you get about 1 second to stop
      running after it starts). Walk normally until it stops.
   Breaking either rule drops you to Floor 1.
@@ -240,11 +243,11 @@ Two things are counting down at the same time:
     BEST FIX: run to a fuse box whose green light is on and use it -
     the power comes back and the hunt ENDS IMMEDIATELY.
     If it is between you and the fuse boxes: hide in a locker (side
-    walls) or under a desk (back of the room), and hold Space ONLY when
+    walls) or under a desk (back of the room), and hold the BREATH button ONLY when
     it is right next to your hiding spot.
     Being caught -> fall to Floor 2.
 
-THE 6 PAGES (loose sheets of paper; walk up to them and press E):
+THE 6 PAGES (loose sheets of paper; walk up to them and tap USE):
   - LEFT shelves, near the start ........ BOTTOM shelf
   - LEFT shelves, middle of the room .... low shelf
   - RIGHT shelves, near the start ....... middle shelf
@@ -271,16 +274,16 @@ FASTEST ROUTE (you only need 4 actions):
     the study door (back wall, right corner). WATCH FOR MOTHER: she
     walks exactly this way (kitchen <-> table). Wait until she has
     passed the doorway and go behind her.
-    Press E on the study door and type   1 4 0 6
+    Tap USE on the study door and type   1 4 0 6
     (Arjun's birthday, 14 June).
     (The rule board says "Do not open Papa's study" - that rule is a
     LIE. You must open it.)
- 2. Inside, the letter is on the desk. Pick it up (E), read it, then
+ 2. Inside, the letter is on the desk. Pick it up (USE), read it, then
     choose:  "Keep the letter."   <- needed for the good ending.
     (Burning it is allowed but you lose the TRUTH ending.)
  3. Now Mother calls "dinner's ready" and the clock shows 7:59.
     You have 60 SECONDS.
- 4. Go to the DINING TABLE (right outside the study door) and press E
+ 4. Go to the DINING TABLE (right outside the study door) and tap USE
     on YOUR CHAIR ("Your chair"). Done - the exit opens: it is the
     door in the HALL right behind where you started. Walk out.
 
@@ -322,12 +325,12 @@ FIND OUT WHICH (do this first, from a safe distance):
    - it goes to the BUCKET NOISE -> it hunts by SOUND
 
 IF IT HUNTS BY LIGHT:
-  Turn your TORCH OFF (F) whenever it is anywhere near you or facing
+  Turn your TORCH OFF (TORCH button) whenever it is anywhere near you or facing
   your way (it can notice a torch up to 22 m away). Walk normally.
   Use a diya sparingly (it does not attract it, but dread rises fast
   with the torch off, so move quickly).
 IF IT HUNTS BY SOUND:
-  CROUCH-WALK (Ctrl) near it. NEVER run near it. Avoid the dark shiny
+  CROUCH-WALK (CROUCH button) near it. NEVER run near it. Avoid the dark shiny
   PUDDLES (loud splash) and the loose METAL SHEETS on the floor (loud
   clang). It hears up to 18 m, less through walls.
 
@@ -340,7 +343,7 @@ THE 3 FUSES:
   Each fuse you pick up is a CHECKPOINT (if you die you keep it).
 
 THE HOIST PANEL: at the FAR (back) wall, just right of the middle.
-  Press E with all 3 fuses -> the hoist works -> you go up.
+  Tap USE with all 3 fuses -> the hoist works -> you go up.
 
 If it starts chasing you (red lamp on its helmet, heavy running): RUN
 (it is slower than your run) and break its line - go around columns,
@@ -354,7 +357,7 @@ then hide in one of the three lockers on the side walls.
 You walk on the ceiling. YOUR SHADOW repeats everything you do exactly
 3 SECONDS LATER (it stands where you were 3 seconds ago).
 
-The rule board here is written backwards - hold Q (phone camera) to
+The rule board here is written backwards - tap PHONE (camera) to
 read it if you want.
 
 DOOR A (two glowing plates, left and right, about 5 m apart):
@@ -366,7 +369,7 @@ DOOR A (two glowing plates, left and right, about 5 m apart):
 DOOR B (two plates further in, with a GLASS WALL between them):
   You must go AROUND the end of the glass wall, so the path is long.
   1. Stand on one plate for a moment.
-  2. RUN (Shift) around the end of the glass wall to the other plate
+  2. RUN (joystick to the edge) around the end of the glass wall to the other plate
      and stand on it. You must arrive within 3 seconds. If you walk,
      your shadow has already left the first plate.
   3. Door B opens.
@@ -384,7 +387,7 @@ TRAP IT - the MIRROR ROOM:
   2. WALK into the mirror room through the front doorway, straight
      through, and out of the back doorway.
   3. Go right to the lever. When the shadow is INSIDE the mirror room
-     and YOU are OUTSIDE it, press E on the lever. The doors slam - it
+     and YOU are OUTSIDE it, tap USE on the lever. The doors slam - it
      is trapped. (If you pull it too early or too late the doors open
      again after a moment; lead it back through and try again.)
   Then go to the stairs.
@@ -420,7 +423,7 @@ GOOD-ENDING ROUTE (free all six workers - needs the 6 ID cards from
 Floor 1; if you lost some, spare cards lie on the floor near each
 worker):
   1. Walk up to a worker while LOOKING AT HIM (he stays frozen).
-  2. Press E -> you give back his ID card -> he is freed and vanishes.
+  2. Tap USE -> you give back his ID card -> he is freed and vanishes.
   3. Every few seconds turn around and sweep your view across the room
      so the others freeze again. Keep your eyes LOW and away from the
      centre platform while turning.
@@ -436,11 +439,11 @@ No rules. Papa waits at the end of the crane. The WATER TANK stands
 on tall legs ahead-LEFT.
 
 1. As soon as you walk a few steps forward, the Supervisor comes up the
-   stairs BEHIND you. RUN immediately (Shift) - it runs 4.4 m/s, you
+   stairs BEHIND you. RUN immediately (joystick to the edge) - it runs 4.4 m/s, you
    run 5.2 m/s. If you walk you will be caught.
 2. Run straight to the water tank (ahead-left). The roof COLLAPSES
    BEHIND YOU as you go - never turn back.
-3. The LADDER is on the side of the tank that faces you. Press E on it
+3. The LADDER is on the side of the tank that faces you. Tap USE on it
    - you climb up automatically. The tank top is a CHECKPOINT. It
    cannot climb.
 4. From the tank top, walk along the CATWALK (to the right) over to the

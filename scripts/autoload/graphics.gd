@@ -166,7 +166,13 @@ func configure(e: Environment) -> void:
 	e.volumetric_fog_detail_spread = 2.0
 	e.volumetric_fog_ambient_inject = 0.04
 	e.volumetric_fog_temporal_reprojection_enabled = true
-	# cheap depth fog when volumetrics are off
+	# cheap depth fog when volumetrics are off. Phones (Mobile renderer) get a
+	# thinner, slightly lifted haze: dense black fog swallowed whole rooms there.
 	e.fog_enabled = not vol
-	e.fog_light_color = Color(0.05, 0.045, 0.04)
-	e.fog_density = 0.045
+	e.fog_light_color = Color(0.05, 0.045, 0.04) if fp else Color(0.07, 0.07, 0.08)
+	e.fog_density = 0.045 if fp else 0.022
+	# brightness (Settings) on top of a base exposure; phones lack SSAO/SSIL/volumetrics
+	# and are viewed on small, often-bright-lit screens, so they start a little brighter
+	var bright := float(GameState.settings.get("brightness", 1.0)) if GameState else 1.0
+	e.tonemap_exposure = (1.05 if fp else 1.2) * bright
+	e.ambient_light_energy = 0.14 if fp else 0.19

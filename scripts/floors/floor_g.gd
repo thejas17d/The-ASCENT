@@ -195,7 +195,8 @@ func try_cabinet(code: String) -> bool:
 		hud.message("The lock doesn't move.", 2)
 		return false
 	has_key = true
-	GameState.collectibles.append("g_stair_key")
+	if not GameState.collectibles.has("g_stair_key"):
+		GameState.collectibles.append("g_stair_key")
 	hud.message("Click. Inside, one key on a ring: STAIRWELL.\nThe stairs are in the north wall.", 4)
 	unlock_exit("")
 	return true

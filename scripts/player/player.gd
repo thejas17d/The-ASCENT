@@ -124,7 +124,7 @@ func _can_act() -> bool:
 
 ## Look by an angle delta (radians): used by touch drag and the gyroscope.
 func look_input(rel: Vector2) -> void:
-	if not _can_act() or hiding:
+	if not _can_act():
 		return
 	rotate_y(-rel.x)
 	_pitch = clamp(_pitch - rel.y, -1.3, 1.3)

@@ -15,6 +15,11 @@ Measured with `tests/perf.gd` (windowed, vsync off, 180 frames after a 60-frame 
 
 **Auto quality** (Settings → Graphics quality → Auto, the default): integrated GPUs (Intel/UHD/Iris/Radeon Graphics/Vega/Adreno/Mali…) start on **Medium**, discrete GPUs on **High**. During play, if any 4-second window averages slower than 25 ms (< 40 fps), it drops one preset, says so on screen, and remembers it (`auto_level`). Picking a preset by hand turns Auto off.
 
+## v0.12 phone renderer (the target): Medium, 1600×720 (20:9), touch on — Intel UHD as a stand-in
+menu 8.0 · intro 5.2 · G 12.0 · stair 8.7 · 1 14.0 · 2 7.1 · 3 12.0 · 4 14.6 · 5 9.5 · 6 10.4 · 7 10.6 · 8 6.8 · 9 4.0 ms (avg).
+Lamp downlights now also run on phones (no shadows there); thinner depth fog and a brighter base exposure on the
+Mobile renderer. Real phones are still untested — this iGPU is only a proxy.
+
 ## v0.11 (windows on 6/7, stairwell decals + probe, fonts, opening scene) — Intel UHD, 1600×900, Medium
 | | menu | intro | G | stair | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
